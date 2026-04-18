@@ -1,0 +1,7 @@
+mysql-connector-python
+bcrypt
+pyotp
+qrcode[pil]
+Pillow
+Flask
+Flask-Session

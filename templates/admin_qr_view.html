@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm User - Admin Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="glass-card" style="max-width: 500px;">
+        <h1>Account Created</h1>
+        <p class="subtitle">Student: <strong>{{ user_info.full_name }}</strong></p>
+
+        <div class="alert alert-success">
+            Please scan this QR code or send it to the student's email.
+        </div>
+
+        <div class="qr-container" style="text-align: center; margin: 20px 0;">
+            <img src="data:image/png;base64,{{ user_info.qr_code }}" alt="2FA QR Code" style="max-width: 200px;">
+        </div>
+
+        <div style="background: rgba(0,0,0,0.05); padding: 15px; border-radius: 12px; margin-bottom: 20px;">
+            <p style="font-size: 0.9rem; margin-bottom: 5px;"><strong>Credentials:</strong></p>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">User: {{ user_info.username }}</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Email: {{ user_info.email }}</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">2FA Secret: {{ user_info.otp_secret }}</p>
+        </div>
+
+        <form action="{{ url_for('admin_confirm_user') }}" method="POST">
+            <button type="submit" class="btn">🚀 Send Credentials via Email</button>
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Skip and Return to Dashboard</a>
+        </form>
+    </div>
+</body>
+
+</html>

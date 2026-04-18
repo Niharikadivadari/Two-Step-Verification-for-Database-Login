@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SecureAuth</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="glass-card" style="max-width: 600px;">
+        <h1 style="color: var(--primary); text-align: left;">System Administration</h1>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <p class="subtitle" style="text-align: left; margin: 0;">Welcome back, Admin Rohith</p>
+            <a href="{{ url_for('register') }}" class="btn"
+                style="width: auto; padding: 10px 20px; font-size: 0.9rem;">+ Add New Student</a>
+        </div>
+
+        <div class="dashboard-grid" style="grid-template-columns: 1fr; gap: 15px; margin-top: 20px;">
+            <div class="stat-card" style="background: white; border: 1px solid var(--glass-border);">
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Total Registered Students</p>
+                <p style="font-size: 2.5rem; font-weight: 700; color: var(--primary);">{{ user_count }}</p>
+            </div>
+
+            <!-- User Management Table -->
+            <div class="stat-card" style="background: white; border: 1px solid var(--glass-border);">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Student Management</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="color: #666;">Full Name</th>
+                            <th style="color: #666;">Username</th>
+                            <th style="color: #666;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td style="color: #333;">{{ user.full_name }}</td>
+                            <td style="color: #666;">{{ user.username }}</td>
+                            <td>
+                                <a href="{{ url_for('admin_edit_user', user_id=user.id) }}"
+                                    style="color: #f97316; font-size: 0.85rem; margin-right: 10px;">Edit</a>
+                                <a href="{{ url_for('admin_delete_user', user_id=user.id) }}"
+                                    style="color: #d32f2f; font-size: 0.85rem;"
+                                    onclick="return confirm('Delete this student?')">Delete</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="stat-card" style="background: white; border: 1px solid var(--glass-border);">
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Database Connectivity</p>
+                <p style="font-size: 1.1rem; color: var(--success); font-weight: 600;">ACTIVE (AUTH_DEMO)</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; display: flex; gap: 10px;">
+            <a href="{{ url_for('admin_logout') }}" class="btn" style="background: #d32f2f !important;">Secure
+                Logout</a>
+        </div>
+    </div>
+</body>
+
+</html>

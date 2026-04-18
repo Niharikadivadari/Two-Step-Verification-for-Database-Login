@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2FA Verification - SecureAuth</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="glass-card">
+        <h1>{{ 'Confirm Action' if action_verify else 'Verify Identity' }}</h1>
+        <p class="subtitle">
+            {% if is_admin %}
+            {% if action_verify %}
+            A new security code has been sent to your email to authorize this action.
+            {% else %}
+            Step 2: Enter the 6-digit OTP sent to your email
+            {% endif %}
+            {% else %}
+            Step 2: Enter 6-digit OTP from Google Authenticator
+            {% endif %}
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ 'error' if category == 'error' else 'success' }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <form
+            action="{% if action_verify %}{{ url_for('verify_action') }}{% elif is_admin %}{{ url_for('admin_verify') }}{% else %}{{ url_for('verify_otp') }}{% endif %}"
+            method="POST">
+            <div class="form-group">
+                <label for="otp">Security Code</label>
+                <input type="text" id="otp" name="otp" placeholder="000000" maxlength="6" pattern="\d{6}"
+                    inputmode="numeric" required autofocus>
+            </div>
+            <button type="submit" class="btn">{{ 'Authorize Action' if action_verify else 'Verify & Access' }}</button>
+        </form>
+
+        <div class="footer-link">
+            <span id="support-link" style="cursor: pointer; text-decoration: underline;">Lost your device? Contact
+                system admin.</span>
+
+            <div id="admin-details"
+                style="display: none; margin-top: 15px; padding: 15px; background: rgba(0,0,0,0.05); border-radius: 10px; text-align: left;">
+                <p style="margin-bottom: 5px; font-weight: 600;">Support Team:</p>
+                <p style="font-size: 0.85rem;">📞 Phone: 7386752099</p>
+                <p style="font-size: 0.85rem;">📧 Email: <a
+                        href="https://mail.google.com/mail/?view=cm&fs=1&to=rohithcherukuri816@gmail.com"
+                        target="_blank">rohithcherukuri816@gmail.com</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('support-link').addEventListener('click', function () {
+            var details = document.getElementById('admin-details');
+            if (details.style.display === 'none') {
+                details.style.display = 'block';
+            } else {
+                details.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>

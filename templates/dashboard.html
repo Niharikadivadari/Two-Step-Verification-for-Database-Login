@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Portal - {{ username }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="glass-card" style="max-width: 900px;">
+        <div class="user-profile-header">
+            <div class="avatar-circle">{{ full_name[0].upper() if full_name else username[0].upper() }}</div>
+            <div style="flex-grow: 1;">
+                <h1 style="text-align: left; margin: 0;">Student Portal</h1>
+                <p style="color: var(--text-muted); margin: 0;">Welcome, <strong>{{ full_name if full_name else username
+                        }}</strong></p>
+                <a href="{{ url_for('edit_profile') }}" style="font-size: 0.8rem; color: var(--primary);">Edit
+                    Profile</a>
+            </div>
+            <div class="badge badge-success" style="padding: 8px 16px;">2FA Verified</div>
+        </div>
+
+        <div class="alert alert-success" style="margin-bottom: 32px;">
+            <strong>Secure Session:</strong> Your identity was verified via multi-factor authentication. You now have
+            access to protected student records.
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Academic Record -->
+            <div class="stat-card">
+                <h3 style="margin-bottom: 16px; font-size: 1.1rem;">Academic Transcript</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>CS501: Advanced Cryptography</td>
+                            <td><span class="badge badge-success">A+</span></td>
+                        </tr>
+                        <tr>
+                            <td>DB202: MySQL Security</td>
+                            <td><span class="badge badge-success">A</span></td>
+                        </tr>
+                        <tr>
+                            <td>UX101: Modern UI Design</td>
+                            <td><span class="badge badge-success">A-</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 12px;">GPA: 3.92 / 4.0</p>
+            </div>
+
+            <!-- Financial Records -->
+            <div class="stat-card">
+                <h3 style="margin-bottom: 16px; font-size: 1.1rem;">Financial Summary</h3>
+                <div style="margin-bottom: 12px;">
+                    <p style="color: var(--text-muted); font-size: 0.8rem;">Outstanding Balance</p>
+                    <p style="font-size: 1.5rem; font-weight: 700;">$0.00</p>
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <p style="color: var(--text-muted); font-size: 0.8rem;">Next Payment Date</p>
+                    <p style="font-size: 0.9rem;">March 15, 2026</p>
+                </div>
+                <span class="badge badge-success">Cleared for Semester</span>
+            </div>
+
+            <!-- Sensitive Info -->
+            <div class="stat-card">
+                <h3 style="margin-bottom: 16px; font-size: 1.1rem;">Security Clearance</h3>
+                <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 12px;">
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px;">Database Mode:</p>
+                    <code style="color: #86efac; font-size: 0.85rem;">READ_ONLY_ACCESS</code>
+                </div>
+                <div style="margin-top: 15px;">
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px;">Current Database:</p>
+                    <code style="color: var(--primary);">{{ db_name }}</code>
+                </div>
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 15px;">
+                    * 2FA Protects sensitive student IDs and financial data from unauthorized access.
+                </p>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; display: flex; justify-content: space-between; align-items: center;">
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Last Login: {{ current_time }}</p>
+            <a href="{{ url_for('logout') }}" class="btn btn-secondary"
+                style="width: auto; padding: 10px 24px; margin: 0;">Logout Securely</a>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Portal - Welcome</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="glass-card">
+        <h1>SecureAuth v2.0</h1>
+        <p class="subtitle">University Student Portal & 2FA Demo</p>
+
+        <div class="button-group">
+            <a href="{{ url_for('login') }}" class="btn">Login to Portal</a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rohithcherukuri816@gmail.com&su=Request for Student Portal Access&body=Hello Admin,%0D%0A%0D%0AI would like to request access to the Student Portal.%0D%0A%0D%0AMy Full Name: %0D%0AMy Email Address: "
+                target="_blank" class="btn btn-secondary">Request Access via Admin</a>
+        </div>
+
+        <div class="footer-link">
+            Protected by Multi-Factor Authentication
+        </div>
+    </div>
+</body>
+
+</html>
